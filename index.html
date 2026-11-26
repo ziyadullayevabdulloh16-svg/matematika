@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matematik chaqmoq — hosila, integral, trigonometriya</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&display=swap">
+<style>
+:root{
+  --bg:#f3f6fb; --grid:#dbe3f0; --card:#ffffff; --ink:#14213d; --muted:#5b6785;
+  --accent:#e4572e; --teal:#1f8f82; --teal-soft:#d7f1ed; --red-soft:#fde3dc; --line:#c9d4e6;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1a30; --grid:#1a2745; --card:#16233f; --ink:#eef3ff; --muted:#a3b2d3;
+    --teal-soft:#12433f; --red-soft:#4a2620; --line:#2c3d63; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1a30; --grid:#1a2745; --card:#16233f; --ink:#eef3ff; --muted:#a3b2d3;
+  --teal-soft:#12433f; --red-soft:#4a2620; --line:#2c3d63; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);padding:16px;display:flex;justify-content:center;
+  font-family:"IBM Plex Sans",system-ui,"Segoe UI",sans-serif;
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px}
+main{width:100%;max-width:560px}
+.hidden{display:none!important}
+.math{font-family:"STIX Two Text","Times New Roman",serif;font-weight:500}
+h1{font-family:"STIX Two Text","Times New Roman",serif;font-size:clamp(32px,8vw,46px);line-height:1.1;margin:10px 0 6px}
+.lead{color:var(--muted);margin:0 0 20px;font-size:17px;line-height:1.45}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;
+  border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px;font:inherit;min-height:112px}
+.mode:hover{border-color:var(--accent)}
+.mode b{font-size:18px}
+.mode .f{font-size:26px;color:var(--accent);line-height:1.1}
+.mode small{color:var(--muted);font-size:13px}
+.mode.wide{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:14px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ghost{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer}
+.bar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.score{font-weight:600;white-space:nowrap}
+.board{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:22px 16px}
+.topic{color:var(--teal);font-weight:600;font-size:14px;margin-bottom:10px}
+.expr{font-size:clamp(26px,7vw,38px);line-height:1.5;min-height:112px;display:flex;align-items:center;flex-wrap:wrap}
+.expr sub,.expr sup{font-size:.6em}
+.expr .int{font-size:1.5em;margin-right:2px}
+.ask{color:var(--muted);margin:2px 0 12px}
+.inrow{display:flex;gap:10px}
+input#ans{flex:1;min-width:0;font:inherit;font-size:24px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+input#ans.bad{border-color:var(--accent);animation:shake .3s}
+input#ans.good{border-color:var(--teal)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.btn{border:0;border-radius:12px;padding:12px 20px;font:inherit;font-size:18px;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+.btn.alt{background:var(--teal)}
+.actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.hint{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--teal-soft);font-size:18px;line-height:1.5}
+.fb{margin-top:12px;font-weight:600;font-size:18px;min-height:28px}
+.fb.ok{color:var(--teal)} .fb.no{color:var(--accent)}
+.result{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:28px 18px;text-align:center}
+.big{font-family:"STIX Two Text","Times New Roman",serif;font-size:64px;font-weight:700;margin:4px 0}
+.row{display:flex;gap:12px;margin-top:20px}
+.row .btn{flex:1}
+@media (prefers-reduced-motion:reduce){input#ans.bad{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <section id="menu">
+    <h1>Matematik chaqmoq</h1>
+    <p class="lead">Javobni o‘zing yoz: butun son, manfiy son (−3), kasr (1/2) yoki o‘nli kasr (2.5). Qiyin bo‘lsa, “Eslatma” tugmasi formulani ko‘rsatadi.</p>
+    <div class="modes">
+      <button class="mode" data-mode="der"><span class="f math">f′(x)</span><b>Hosila</b><small>darajali funksiyalar</small></button>
+      <button class="mode" data-mode="int"><span class="f math">∫</span><b>Integral</b><small>aniq integral</small></button>
+      <button class="mode" data-mode="trig"><span class="f math">sin α</span><b>Trigonometriya</b><small>maxsus burchaklar</small></button>
+      <button class="mode" data-mode="log"><span class="f math">log</span><b>Logarifm</b><small>xossalari bilan</small></button>
+      <button class="mode" data-mode="pow"><span class="f math">aⁿ</span><b>Daraja</b><small>ko‘rsatkichli ifodalar</small></button>
+      <button class="mode" data-mode="mix"><span class="f math">Σ</span><b>Aralash</b><small>hammasidan</small></button>
+    </div>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="top">
+      <button class="ghost" id="back" aria-label="Menyuga qaytish">←</button>
+      <div class="bar" role="progressbar" aria-label="Jarayon"><i id="prog"></i></div>
+      <div class="score" id="score">0 ball</div>
+    </div>
+    <div class="board">
+      <div class="topic" id="topic"></div>
+      <div class="expr math" id="expr"></div>
+      <div class="ask" id="ask">Javobi nimaga teng?</div>
+      <div class="inrow">
+        <input id="ans" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Javob" aria-label="Javobingiz">
+        <button class="btn" id="check">Tekshir</button>
+      </div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+      <div class="hint math hidden" id="hint"></div>
+      <div class="actions">
+        <button class="ghost" id="hintBtn">Eslatma</button>
+        <button class="btn alt hidden" id="next">Keyingisi</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="end" class="hidden">
+    <div class="result">
+      <div class="big" id="endScore"></div>
+      <h1 id="endTitle"></h1>
+      <p class="lead" id="endText"></p>
+      <div class="row">
+        <button class="btn" id="again">Yana o‘ynash</button>
+        <button class="btn alt" id="toMenu">Menyu</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var TOTAL = 10, MAXTRY = 2;
+  var $ = function(id){ return document.getElementById(id); };
+  var mode = "der", n = 0, score = 0, cur = null, tries = 0, done = false;
+  function rnd(a, b){ return Math.floor(Math.random() * (b - a + 1)) + a; }
+  function pick(arr){ return arr[rnd(0, arr.length - 1)]; }
+  function sup(x){ return "<sup>" + x + "</sup>"; }
+  function co(a){ return a === 1 ? "" : a; }
+  function xp(v, e){ return v + (e === 1 ? "" : sup(e)); }
+  function log(b, x){ return "log<sub>" + b + "</sub> " + x; }
+  function show(id){ ["menu","game","end"].forEach(function(s){ $(s).classList.toggle("hidden", s !== id); }); }
+
+  var HINTS = {
+    der: "(xⁿ)′ = n·xⁿ⁻¹, &nbsp;(c)′ = 0, &nbsp;(a·f)′ = a·f′",
+    int: "∫ xⁿ dx = xⁿ⁺¹/(n+1). Aniq integral: F(k) − F(0)",
+    trig: "sin 30° = cos 60° = ½; sin 90° = cos 0° = tan 45° = 1; sin 0° = cos 90° = 0; cos 180° = −1; sin²α + cos²α = 1",
+    log: "log<sub>b</sub> bᵏ = k; &nbsp;log x + log y = log(xy); &nbsp;log x − log y = log(x/y)",
+    pow: "aᵐ·aⁿ = aᵐ⁺ⁿ; &nbsp;aᵐ : aⁿ = aᵐ⁻ⁿ; &nbsp;(aᵐ)ⁿ = aᵐⁿ; &nbsp;a⁰ = 1"
+  };
+
+  var GEN = {
+    der: function(){
+      var t = rnd(1,3), a, b, c, e;
+      if (t === 1){ e = rnd(2,4); a = rnd(1,5); c = rnd(1,3);
+        return { h: "f(x) = " + co(a) + xp("x", e) + ", &nbsp; f′(" + c + ") = ?", ans: a*e*Math.pow(c,e-1) }; }
+      if (t === 2){ a = rnd(1,4); b = rnd(1,6); c = rnd(1,4);
+        return { h: "f(x) = " + co(a) + "x² + " + b + "x + " + rnd(1,9) + ", &nbsp; f′(" + c + ") = ?", ans: 2*a*c + b }; }
+      a = rnd(1,4); c = rnd(1,3);
+      return { h: "f(x) = x³ + " + co(a) + "x², &nbsp; f′(" + c + ") = ?", ans: 3*c*c + 2*a*c };
+    },
+    int: function(){
+      var t = rnd(1,2), k = rnd(1,3), a, b, m, e;
+      if (t === 1){ e = rnd(1,3); m = rnd(1,4); a = (e+1)*m;
+        return { h: "<span class='int'>∫</span><sub>0</sub><sup>" + k + "</sup> " + co(a) + xp("x", e) + " dx = ?", ans: m*Math.pow(k,e+1) }; }
+      a = rnd(1,3); b = rnd(1,5);
+      return { h: "<span class='int'>∫</span><sub>0</sub><sup>" + k + "</sup> (" + co(2*a) + "x + " + b + ") dx = ?", ans: a*k*k + b*k };
+    },
+    trig: function(){
+      var T = [["sin 30°",1],["cos 60°",1],["sin 90°",2],["cos 0°",2],["tan 45°",2],["sin 0°",0],["cos 90°",0],["cos 180°",-2],["sin 270°",-2],["sin 150°",1]];
+      if (rnd(1,4) === 1){
+        var a = rnd(2,5), b = rnd(1,9), ang = pick([15,25,40,55,70,115]);
+        return { h: a + "(sin²" + ang + "° + cos²" + ang + "°) + " + b + " = ?", ans: a + b };
+      }
+      var x = pick(T), y = pick(T), p = rnd(1,4), q = rnd(1,4), op = rnd(0,1) ? "+" : "−";
+      var v = op === "+" ? (p*x[1] + q*y[1]) / 2 : (p*x[1] - q*y[1]) / 2;
+      return { h: co(p) + "·" + x[0] + " " + op + " " + co(q) + "·" + y[0] + " = ?", ans: v };
+    },
+    log: function(){
+      var t = rnd(1,3), b = pick([2,2,3,5,10]), k1, k2;
+      var maxk = b === 2 ? 6 : b === 3 ? 4 : b === 5 ? 3 : 4;
+      k1 = rnd(2, maxk); k2 = rnd(1, k1 - 1);
+      if (t === 1) return { h: log(b, Math.pow(b,k1)) + " + " + log(b, Math.pow(b,k2)) + " = ?", ans: k1 + k2 };
+      if (t === 2) return { h: log(b, Math.pow(b,k1)) + " − " + log(b, Math.pow(b,k2)) + " = ?", ans: k1 - k2 };
+      var a = rnd(2,4);
+      return { h: a + " · " + log(b, Math.pow(b,k2 + 1)) + " = ?", ans: a * (k2 + 1) };
+    },
+    pow: function(){
+      var t = rnd(1,3), b, m, k, p;
+      if (t === 1){ b = rnd(2,4); m = rnd(1,4); k = rnd(1,4); p = rnd(1, m + k - 1);
+        return { h: xp(b,m) + " · " + xp(b,k) + " : " + xp(b,p) + " = ?", ans: Math.pow(b, m + k - p) }; }
+      if (t === 2){ b = rnd(2,4); m = rnd(1,2); k = rnd(2,3);
+        return { h: "(" + xp(b,m) + ")" + sup(k) + " = ?", ans: Math.pow(b, m*k) }; }
+      var y = rnd(2,5), z = rnd(2,4), e1 = rnd(2,3), e2 = rnd(2,3);
+      return { h: rnd(2,9) + sup(0) + " + " + xp(y,e1) + " − " + xp(z,e2) + " = ?", ans: 1 + Math.pow(y,e1) - Math.pow(z,e2), _fix:1 };
+    }
+  };
+  var NAMES = { der:"Hosila", int:"Integral", trig:"Trigonometriya", log:"Logarifm", pow:"Daraja" };
+
+  function makeQ(){
+    var k = mode === "mix" ? pick(["der","int","trig","log","pow"]) : mode;
+    var q = GEN[k](); q.k = k; return q;
+  }
+
+  function parse(s){
+    s = s.trim().replace(/\u2212/g, "-").replace(/,/g, ".").replace(/\s+/g, "");
+    if (!s) return NaN;
+    var m = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+    if (m) return parseFloat(m[1]) / parseFloat(m[2]);
+    return /^-?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : NaN;
+  }
+  function fmt(v){ return Number.isInteger(v) ? String(v).replace("-", "−") : String(v).replace("-", "−"); }
+
+  function next(){
+    if (n >= TOTAL) return finish();
+    cur = makeQ(); tries = 0; done = false;
+    $("topic").textContent = NAMES[cur.k];
+    $("expr").innerHTML = cur.h;
+    $("hint").innerHTML = HINTS[cur.k]; $("hint").classList.add("hidden");
+    $("hintBtn").classList.remove("hidden"); $("next").classList.add("hidden");
+    $("check").disabled = false;
+    var a = $("ans"); a.value = ""; a.className = ""; a.disabled = false; a.focus();
+    $("fb").textContent = ""; $("fb").className = "fb";
+    $("prog").style.width = (n / TOTAL * 100) + "%";
+  }
+
+  function settle(ok){
+    done = true; n++;
+    $("ans").disabled = true; $("check").disabled = true; $("hintBtn").classList.add("hidden");
+    $("next").classList.remove("hidden"); $("next").textContent = n >= TOTAL ? "Natijani ko‘rish" : "Keyingisi";
+    $("prog").style.width = (n / TOTAL * 100) + "%";
+    $("score").textContent = (score % 1 ? score.toFixed(1) : score) + " ball";
+    $("next").focus();
+  }
+
+  function check(){
+    if (done) return;
+    var v = parse($("ans").value), fb = $("fb"), inp = $("ans");
+    if (isNaN(v)){ fb.className = "fb no"; fb.textContent = "Raqam yoki kasr kiriting, masalan 5, −3 yoki 1/2."; return; }
+    tries++;
+    if (Math.abs(v - cur.ans) < 1e-6){
+      score += tries === 1 ? 1 : 0.5;
+      inp.className = "good"; fb.className = "fb ok";
+      fb.textContent = tries === 1 ? "To‘g‘ri! Barakalla! 🎉" : "To‘g‘ri! (ikkinchi urinishda: ½ ball)";
+      settle(true);
+    } else if (tries >= MAXTRY){
+      inp.className = "bad"; fb.className = "fb no";
+      fb.textContent = "To‘g‘ri javob: " + fmt(cur.ans) + ". Keyingisida omad!";
+      settle(false);
+    } else {
+      inp.className = "bad"; fb.className = "fb no";
+      fb.textContent = "Xato. Yana bir urinish bor; “Eslatma” ni ko‘ring.";
+      inp.select();
+    }
+  }
+
+  function finish(){
+    var s = score % 1 ? score.toFixed(1) : score;
+    $("endScore").textContent = s + " / " + TOTAL;
+    $("endTitle").textContent = score >= 9 ? "Ustozlar ustozi!" : score >= 6 ? "Juda yaxshi!" : "Yaxshi boshlanish";
+    $("endText").textContent = score >= 9 ? "Deyarli xatosiz. Aralash rejimda o‘zingni sinab ko‘r."
+      : score >= 6 ? "Formulalarni yana bir bor takrorlasang, to‘liq ball olasan."
+      : "Eslatma tugmasidagi formulalarni o‘rganib, qaytadan urinib ko‘r.";
+    show("end");
+  }
+
+  function start(m){ mode = m || mode; n = 0; score = 0; $("score").textContent = "0 ball"; show("game"); next(); }
+
+  document.querySelectorAll(".mode").forEach(function(b){
+    b.addEventListener("click", function(){ start(b.getAttribute("data-mode")); });
+  });
+  $("check").addEventListener("click", check);
+  $("ans").addEventListener("keydown", function(e){ if (e.key === "Enter") check(); });
+  $("next").addEventListener("click", next);
+  $("hintBtn").addEventListener("click", function(){ $("hint").classList.toggle("hidden"); });
+  $("back").addEventListener("click", function(){ show("menu"); });
+  $("toMenu").addEventListener("click", function(){ show("menu"); });
+  $("again").addEventListener("click", function(){ start(); });
+})();
+</script>
+</body>
+</html>
